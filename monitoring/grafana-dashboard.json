@@ -1,0 +1,28 @@
+{
+  "dashboard": {
+    "title": "Iris Classifier Monitoring",
+    "panels": [
+      {
+        "title": "Prediction Requests",
+        "targets": [{
+          "expr": "rate(iris_predictions_total[5m])",
+          "legendFormat": "{{endpoint}}"
+        }]
+      },
+      {
+        "title": "Prediction Latency",
+        "targets": [{
+          "expr": "iris_prediction_latency_seconds_bucket",
+          "legendFormat": "{{endpoint}}"
+        }]
+      },
+      {
+        "title": "Error Rate",
+        "targets": [{
+          "expr": "rate(iris_errors_total[5m])",
+          "legendFormat": "{{error_type}}"
+        }]
+      }
+    ]
+  }
+}

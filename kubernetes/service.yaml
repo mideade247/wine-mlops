@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: iris-service
+  labels:
+    app: iris-classifier
+spec:
+  selector:
+    app: iris-classifier
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8000
+    protocol: TCP
+  type: LoadBalancer  # Use NodePort for local clusters
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: iris-model
+data:
+  iris_model.pkl: |
+    # Base64 encoded model would go here in real scenario
+    # For demo, we'll mount from local file
